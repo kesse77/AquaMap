@@ -31,7 +31,7 @@ button:disabled{opacity:.6}
 .stat{padding:12px;text-align:center}.stat b{display:block;font-size:1.6rem}
 .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--track);margin:8px 0}
 .bar i{display:block;height:100%}
-.hay{background:var(--ok)}.intermitente{background:var(--mid)}.sin{background:var(--bad)}
+.hay{background:var(--ok)}.baja{background:var(--mid)}.sin{background:var(--bad)}
 .pill{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-size:.8rem;font-weight:600}
 .item{padding:10px 0;border-top:1px solid var(--line2)}.item:first-child{border-top:0}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -42,15 +42,28 @@ button:disabled{opacity:.6}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts{display:flex;gap:8px}.acts button{margin-top:8px;min-height:44px}
 .donutbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
 #donut{width:150px;height:150px;flex:none}
-.track{stroke:var(--track)}.s-hay{stroke:var(--ok)}.s-intermitente{stroke:var(--mid)}.s-sin{stroke:var(--bad)}
+.track{stroke:var(--track)}.s-hay{stroke:var(--ok)}.s-baja{stroke:var(--mid)}.s-sin{stroke:var(--bad)}
 .dtxt{fill:var(--ink);font-size:24px;font-weight:700;text-anchor:middle}.dsub{fill:var(--mut);font-size:9px;text-anchor:middle}
 #legend{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .days{display:flex;gap:6px}.dcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;min-width:0}
 .plot{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center}
 .stack{width:70%;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden;transform-origin:bottom}
 .stack i{display:block}
-@media(prefers-reduced-motion:no-preference){.stack{animation:grow .5s ease-out}}
+.pill.none{background:#6b8299}.old{opacity:.6}
+button.ghost.sel{background:var(--btn);color:#fff;border-color:var(--btn)}
+@media(prefers-reduced-motion:no-preference){
+.enter{animation:enter .3s ease-out}
+.enter .bar i{animation:growx .7s ease-out;transform-origin:left}
+.enter .stack{animation:grow .6s ease-out}
+button{transition:background .2s,color .2s,transform .1s}button:active{transform:scale(.97)}
+#app:not(.hide),#auth:not(.hide){animation:fade .4s ease-out}}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
 @keyframes grow{from{transform:scaleY(0)}}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+:root[data-saver="1"] .card,:root[data-saver="1"] .nav{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-saver="1"] .card{background:var(--card)}
+@media(max-width:759px){:root[data-saver="1"] .nav{background:var(--navbg)}}
 .hide{display:none!important}
 .cols{display:grid;gap:12px}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr 1fr}.nav{position:static;background:none;border:0;padding:0 0 12px;-webkit-backdrop-filter:none;backdrop-filter:none}body{padding-bottom:20px}}
@@ -58,7 +71,6 @@ button:disabled{opacity:.6}
 </head>
 <body>
 <div class="wrap">
-<div style="display:flex;justify-content:flex-end"><button id="theme" class="ghost" type="button" style="width:auto;margin:0 0 8px;padding:0 14px">🌙 Modo oscuro</button></div>
 
 <!-- AUTENTICACIÓN -->
 <section id="auth" class="hide">
@@ -89,24 +101,27 @@ button:disabled{opacity:.6}
 <!-- APP -->
 <section id="app" class="hide">
   <div class="top"><h1>💧 AquaMap</h1><button class="ghost" id="logout">Salir</button></div>
-  <div class="nav"><button id="tabDash" class="on">Panel</button><button id="tabRep">Reportar</button></div>
+  <div class="nav"><button id="tabDash" class="on">Panel</button><button id="tabRep">Reportar</button><button id="tabSet">Ajustes</button></div>
 
   <div id="viewDash">
+    <div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px">
+      <span class="mut" id="winNote"></span>
+      <button id="refresh" class="ghost hide" type="button" style="width:auto;margin:0;padding:0 16px">Actualizar</button></div>
     <div class="stats">
       <div class="card stat"><b id="sTotal">0</b><span class="mut">Reportes</span></div>
       <div class="card stat"><b id="sCols">0</b><span class="mut">Colonias</span></div>
       <div class="card stat" style="grid-column:span 2"><div class="bar" id="sBar"></div><span class="mut" id="sPct">Sin datos</span></div>
     </div>
     <div class="cols">
-      <div class="card"><h2>Estado general</h2><div class="donutbox">
+      <div class="card"><h2>Estado en las últimas 24 h</h2><div class="donutbox">
         <svg id="donut" viewBox="0 0 120 120" role="img" aria-label="Distribución de reportes por estado"></svg>
         <div id="legend"></div></div></div>
-      <div class="card"><h2>Reportes de los últimos 7 días</h2><div class="days" id="days"></div></div>
+      <div class="card" id="daysCard"><h2>Reportes de los últimos 7 días</h2><div class="days" id="days"></div></div>
     </div>
     <div class="card"><label for="filter" style="margin-top:0">Filtrar por colonia</label>
       <input id="filter" list="colList" placeholder="Buscar colonia" autocomplete="off"></div>
     <div class="cols">
-      <div class="card"><h2>Por colonia</h2><div id="byCol"></div></div>
+      <div class="card"><h2>Por colonia</h2><p class="mut">Cuenta el último reporte de cada participante en las últimas 24 h. Son reportes ciudadanos, no mediciones ni verificación oficial: muestran tendencias y cantidad de participantes, no el estado real de toda la colonia.</p><div id="byCol"></div></div>
       <div class="card"><h2>Reportes recientes</h2><div id="recent"></div></div>
     </div>
   </div>
@@ -117,7 +132,7 @@ button:disabled{opacity:.6}
         <label for="repCol">Colonia o asentamiento</label>
         <input id="repCol" list="colList" placeholder="Escribe para buscar" autocomplete="off" required>
         <label for="repState">Estado del suministro</label>
-        <select id="repState"><option value="hay">Hay agua</option><option value="intermitente">Servicio intermitente</option><option value="sin">No hay agua</option></select>
+        <select id="repState"><option value="hay">Hay agua con presión normal</option><option value="baja">Hay agua con baja presión</option><option value="sin">No hay agua</option></select>
         <div class="two">
           <div><label for="repDate">Fecha</label><input id="repDate" type="date" required></div>
           <div><label for="repTime">Hora</label><input id="repTime" type="time" required></div>
@@ -127,14 +142,27 @@ button:disabled{opacity:.6}
         <button id="repCancel" type="button" class="ghost hide">Cancelar edición</button>
       </form>
       <div id="repMsg" role="status"></div>
-      <p class="mut">La fecha y hora se llenan solas con las de tu dispositivo; puedes ajustarlas si observaste el agua antes. Puedes hacer varios reportes al día.</p>
+      <p class="mut">Fecha y hora = cuándo observaste el suministro (se llenan con las de tu dispositivo; ajústalas si fue antes). El sistema registra aparte cuándo enviaste el reporte. Puedes hacer varios al día.</p>
     </div>
     <div class="card"><h2>Mis reportes</h2><div id="mine"></div></div>
+  </div>
+
+  <div id="viewSet" class="hide">
+    <div class="card"><h2>Apariencia</h2>
+      <div class="two"><button id="themeL" class="ghost" type="button" style="margin:0">☀️ Claro</button><button id="themeD" class="ghost" type="button" style="margin:0">🌙 Oscuro</button></div></div>
+    <div class="card"><h2>Ahorro de datos</h2>
+      <div class="two"><button id="saverN" class="ghost" type="button" style="margin:0">Normal</button><button id="saverY" class="ghost" type="button" style="margin:0">Ahorro</button></div>
+      <p class="mut">Normal: últimos 14 días, actualizados en tiempo real. Ahorro: solo los últimos 2 días (máx. 100 reportes), sin conexión en vivo; tú decides cuándo tocar Actualizar. También oculta la gráfica de 7 días y el desenfoque, y guarda el catálogo de colonias 30 días. Las animaciones se mantienen.</p></div>
+    <div class="card"><h2>Mi colonia habitual</h2>
+      <input id="setCol" list="colList" placeholder="Escribe para buscar" autocomplete="off">
+      <button id="setSave" type="button">Guardar</button><div id="setMsg" role="status"></div></div>
+    <div class="card"><h2>Cómo leer el panel</h2>
+      <p class="mut">Los reportes de más de 24 h se consideran antiguos y no cuentan en las señales. La coincidencia se calcula con el último reporte de cada participante: con menos de 3 hay pocos datos; con 70% o más en el mismo estado hay coincidencia moderada, y alta desde 8 participantes. Es una señal ciudadana, no una verificación oficial.</p></div>
   </div>
   </div>
 </section>
 
-<p class="mut" id="catNote" style="text-align:center">Cargando catálogo…</p>
+<p class="mut" id="catNote" style="text-align:center">El catálogo de colonias del INEGI se descarga al usar un buscador de colonias.</p>
 <datalist id="colList"></datalist>
 </div>
 
@@ -153,12 +181,12 @@ const firebaseConfig = {
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,query,orderBy,limit,serverTimestamp}
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,getDocs,query,where,orderBy,limit,serverTimestamp}
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
-const ST = {hay:"Hay agua",intermitente:"Intermitente",sin:"Sin agua"};
-let auth, db, user=null, reports=[], unsub=null, catalog=[], registering=false;
+const ST = {hay:"Presión normal",baja:"Baja presión",sin:"Sin agua"};
+let auth, db, user=null, reports=[], unsub=null, catalog=[], registering=false, saver=false, loadedAt=0, curQ=null, catP=null;
 
 const today = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -168,10 +196,12 @@ const errText = e => ERR[e.code] || ("Ocurrió un error: " + (e.code||e.message)
 
 /* ---------- Catálogo INEGI ---------- */
 const CAT_URL="https://gaia.inegi.org.mx/wscatgeo/v2/asentamientos/12/001", CAT_KEY="aquamap_cat_v1", CAT_TTL=7*864e5;
+function ensureCatalog(){ if(!catP) catP=loadCatalog(); return catP; }
+document.addEventListener("focusin",e=>{ if(e.target.getAttribute&&e.target.getAttribute("list")==="colList") ensureCatalog(); });
 async function loadCatalog(){
   try{
     const c=JSON.parse(localStorage.getItem(CAT_KEY)||"null");
-    if(c && Date.now()-c.t<CAT_TTL && c.d.length){ catalog=c.d; return done(); }
+    if(c && Date.now()-c.t<(saver?30*864e5:CAT_TTL) && c.d.length){ catalog=c.d; return done(); }
   }catch(e){}
   try{
     const r=await fetch(CAT_URL); if(!r.ok) throw new Error(r.status);
@@ -184,6 +214,7 @@ async function loadCatalog(){
     try{localStorage.setItem(CAT_KEY,JSON.stringify({t:Date.now(),d:catalog}));}catch(e){}
     done();
   }catch(e){
+    catP=null;
     $("catNote").textContent="No se pudo cargar el catálogo del INEGI. Puedes escribir el nombre de la colonia; se marcará como no verificado.";
   }
 }
@@ -198,7 +229,7 @@ function findAsen(name){ const k=norm(name); return catalog.find(a=>norm(a.n)===
 
 /* ---------- Autenticación ---------- */
 function setMode(reg){
-  registering=reg;
+  registering=reg; if(reg) ensureCatalog();
   $("regBox").classList.toggle("hide",!reg);
   $("authBtn").textContent=reg?"Crear cuenta":"Iniciar sesión";
   $("toggleMode").textContent=reg?"Ya tengo cuenta":"Crear cuenta";
@@ -229,15 +260,20 @@ $("forgot").onclick=async()=>{
 $("logout").onclick=()=>signOut(auth);
 
 /* ---------- Navegación ---------- */
-function tab(rep){
-  $("viewDash").classList.toggle("hide",rep); $("viewRep").classList.toggle("hide",!rep);
-  $("tabDash").classList.toggle("on",!rep); $("tabRep").classList.toggle("on",rep);
+const VIEWS={dash:["viewDash","tabDash"],rep:["viewRep","tabRep"],set:["viewSet","tabSet"]};
+function tab(name){
+  for(const k in VIEWS){ const on=k===name; $(VIEWS[k][0]).classList.toggle("hide",!on); $(VIEWS[k][1]).classList.toggle("on",on); }
+  const v=$(VIEWS[name][0]); v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
+  setTimeout(()=>v.classList.remove("enter"),900);
   window.scrollTo(0,0);
 }
-$("tabDash").onclick=()=>tab(false); $("tabRep").onclick=()=>tab(true);
+$("tabDash").onclick=()=>tab("dash"); $("tabRep").onclick=()=>tab("rep"); $("tabSet").onclick=()=>tab("set");
+$("setSave").onclick=()=>{ const v=$("setCol").value.trim(); try{localStorage.setItem("aquamap_col",v);}catch(e){} if(!editing) $("repCol").value=v; show($("setMsg"),"Colonia habitual guardada.","okk"); };
 
 /* ---------- Reportes (CRUD) ---------- */
 let editing=null;
+const fmt=ms=>{const d=new Date(ms);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes());};
+function ago(ms){const m=Math.max(0,Math.round((Date.now()-ms)/6e4)); if(m<1)return "hace un momento"; if(m<60)return "hace "+m+" min"; const h=Math.floor(m/60); if(h<24)return "hace "+h+" h"; const d=Math.floor(h/24); return "hace "+d+(d===1?" día":" días");}
 const pad=n=>String(n).padStart(2,"0");
 const nowTime=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes());};
 const repId=(uid,f,h)=>uid+"_"+f+"_"+h.replace(":","");
@@ -257,13 +293,15 @@ $("repForm").onsubmit=async e=>{
   if(!/^\d{2}:\d{2}$/.test(hora)) return show(msg,"Indica la hora.","err");
   if(fecha===today()&&hora>nowTime()) return show(msg,"La hora no puede ser futura.","err");
   if(!ST[estado]) return show(msg,"Elige el estado del suministro.","err");
+  const btn=$("repBtn"); btn.disabled=true; show(msg,"Guardando…","warn");
+  await ensureCatalog();
   const a=findAsen(name);
   const data={uid:user.uid,colonia:a?a.n:name,tipoAsentamiento:a?a.t:"No verificado",estado,fecha,hora,actualizado:serverTimestamp()};
-  const btn=$("repBtn"); btn.disabled=true; show(msg,"Guardando…","warn");
   try{
     await setDoc(doc(db,"reports",editing||repId(user.uid,fecha,hora)),data);
     show(msg,editing?"Reporte actualizado.":(a?"Reporte guardado.":"Reporte guardado como no verificado (colonia fuera del catálogo)."),"okk");
     if(editing) resetForm();
+    if(saver) fetchOnce();
   }catch(err){ show(msg,errText(err),"err"); }
   btn.disabled=false;
 };
@@ -273,11 +311,11 @@ function editReport(x){
   $("repDate").disabled=true; $("repTime").disabled=true;
   $("repBtn").textContent="Guardar cambios"; $("repCancel").classList.remove("hide");
   show($("repMsg"),"Editando tu reporte del "+x.fecha+" "+(x.hora||"")+". Cambia la colonia o el estado.","warn");
-  tab(true);
+  tab("rep");
 }
 async function deleteReport(x){
   if(!confirm("¿Eliminar este reporte de "+x.colonia+"?")) return;
-  try{ await deleteDoc(doc(db,"reports",x.id)); if(editing===x.id) resetForm(); show($("repMsg"),"Reporte eliminado.","okk"); }
+  try{ await deleteDoc(doc(db,"reports",x.id)); if(editing===x.id) resetForm(); show($("repMsg"),"Reporte eliminado.","okk"); if(saver) fetchOnce(); }
   catch(err){ show($("repMsg"),errText(err),"err"); }
 }
 function renderMine(){
@@ -288,7 +326,7 @@ function renderMine(){
     const d=document.createElement("div"); d.className="item";
     const r=document.createElement("div"); r.className="row";
     const t=document.createElement("div"); const s=document.createElement("strong"); s.textContent=x.colonia;
-    const m=document.createElement("div"); m.className="mut"; m.textContent=x.fecha+" "+(x.hora||"");
+    const m=document.createElement("div"); m.className="mut"; m.textContent="Observado "+fmt(x.obs)+" · enviado "+ago(x.rep);
     t.append(s,m); r.append(t,pill(x.estado));
     const acts=document.createElement("div"); acts.className="acts";
     const e=document.createElement("button"); e.type="button"; e.className="ghost"; e.textContent="Editar"; e.onclick=()=>editReport(x);
@@ -297,48 +335,96 @@ function renderMine(){
   });
 }
 
-function listen(){
-  const q=query(collection(db,"reports"),orderBy("actualizado","desc"),limit(500));
-  unsub=onSnapshot(q,snap=>{
-    reports=snap.docs.map(d=>({id:d.id,...d.data()}));
-    reports.sort((a,b)=>((b.fecha||"")+(b.hora||"")).localeCompare((a.fecha||"")+(a.hora||"")));
-    render(); renderMine();
-  },err=>{ $("recent").textContent="No se pudieron cargar los reportes: "+errText(err); });
+const cutoff=n=>{const d=new Date(); d.setDate(d.getDate()-n); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+function ingest(snap){
+  reports=snap.docs.map(d=>{const x=d.data(); return {id:d.id,...x,estado:x.estado==="inter"+"mitente"?"baja":x.estado,
+    obs:new Date(x.fecha+"T"+(x.hora||"00:00")).getTime(),rep:x.actualizado&&x.actualizado.toMillis?x.actualizado.toMillis():Date.now()};});
+  reports.sort((a,b)=>b.obs-a.obs); loadedAt=Date.now(); render(); renderMine(); updateInfo();
 }
+async function fetchOnce(){
+  const b=$("refresh"); b.disabled=true; b.textContent="Actualizando…";
+  try{ ingest(await getDocs(curQ)); }catch(err){ $("winNote").textContent="No se pudo actualizar: "+errText(err); }
+  b.disabled=false; b.textContent="Actualizar";
+}
+function listen(){
+  if(unsub){unsub();unsub=null;}
+  curQ=query(collection(db,"reports"),where("fecha",">=",cutoff(saver?2:14)),orderBy("fecha","desc"),limit(saver?100:300));
+  if(saver) fetchOnce();
+  else unsub=onSnapshot(curQ,ingest,err=>{ $("recent").textContent="No se pudieron cargar los reportes: "+errText(err); });
+  updateInfo();
+}
+function updateInfo(){
+  $("winNote").textContent=saver?"Ahorro de datos: últimos 2 días"+(loadedAt?" · actualizado "+ago(loadedAt):""):"Últimos 14 días · en tiempo real";
+  $("refresh").classList.toggle("hide",!saver);
+}
+$("refresh").onclick=fetchOnce;
+
+/* ---------- Ahorro de datos ---------- */
+function applySaver(on,persist){
+  saver=on; document.documentElement.dataset.saver=on?"1":"0";
+  $("saverN").classList.toggle("sel",!on); $("saverY").classList.toggle("sel",on);
+  $("daysCard").classList.toggle("hide",on);
+  if(persist){ try{localStorage.setItem("aquamap_saver",on?"1":"0");}catch(e){} }
+  if(db&&user) listen(); else updateInfo();
+}
+$("saverN").onclick=()=>applySaver(false,true); $("saverY").onclick=()=>applySaver(true,true);
 
 /* ---------- Render ---------- */
+const WIN=24*36e5, WIN6=6*36e5;
 function bar(c,total){
   const b=document.createElement("div"); b.className="bar";
-  ["hay","intermitente","sin"].forEach(k=>{ if(c[k]){const i=document.createElement("i"); i.className=k; i.style.width=(c[k]*100/total)+"%"; b.appendChild(i);} });
+  ["hay","baja","sin"].forEach(k=>{ if(c[k]){const i=document.createElement("i"); i.className=k; i.style.width=(c[k]*100/total)+"%"; b.appendChild(i);} });
   return b;
 }
 function pill(k){ const s=document.createElement("span"); s.className="pill "+k; s.textContent=ST[k]; return s; }
+const tally=a=>{const c={hay:0,baja:0,sin:0}; a.forEach(r=>c[r.estado]++); return c;};
+const dominant=c=>Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+function latestPerUser(a){ const m=new Map(); a.forEach(r=>{ if(!m.has(r.uid)||m.get(r.uid).obs<r.obs) m.set(r.uid,r); }); return [...m.values()]; }
+function reliability(g){
+  const now=Date.now(), rec=latestPerUser(g.filter(r=>now-r.obs<=WIN)), n=rec.length;
+  if(!n) return {n:0,label:"Sin reportes en las últimas 24 h"};
+  const c=tally(rec), dom=dominant(c), share=c[dom]/n;
+  const label=n<3?"pocos datos":share>=.7?(n>=8?"coincidencia alta":"coincidencia moderada"):"reportes divididos";
+  const r6=latestPerUser(g.filter(r=>now-r.obs<=WIN6)); let trend="";
+  if(r6.length>=2){ const d6=dominant(tally(r6)); if(d6!==dom) trend="En las últimas 6 h predomina: "+ST[d6]+"."; }
+  return {n,c,dom,share,label,trend};
+}
 function render(){
-  const f=norm($("filter").value);
+  const f=norm($("filter").value), now=Date.now();
   const list=f?reports.filter(r=>norm(r.colonia).includes(f)):reports;
-  const c={hay:0,intermitente:0,sin:0}; list.forEach(r=>c[r.estado]++);
-  const cols=new Map(); list.forEach(r=>{ if(!cols.has(r.colonia)) cols.set(r.colonia,{tipo:r.tipoAsentamiento,last:r.estado,c:{hay:0,intermitente:0,sin:0},n:0}); const o=cols.get(r.colonia); o.c[r.estado]++; o.n++; });
-  $("sTotal").textContent=list.length; $("sCols").textContent=cols.size;
+  const rec24=list.filter(r=>now-r.obs<=WIN), c24=tally(rec24);
+  const groups=new Map(); list.forEach(r=>{ if(!groups.has(r.colonia)) groups.set(r.colonia,[]); groups.get(r.colonia).push(r); });
+  $("sTotal").textContent=list.length; $("sCols").textContent=groups.size;
   const sb=$("sBar"); sb.innerHTML="";
-  if(list.length){ sb.replaceWith(Object.assign(bar(c,list.length),{id:"sBar"}));
-    $("sPct").textContent=["hay","intermitente","sin"].map(k=>ST[k]+" "+Math.round(c[k]*100/list.length)+"%").join(" · "); }
-  else $("sPct").textContent="Sin datos";
-  drawCharts(list,c); const bc=$("byCol"); bc.innerHTML="";
-  if(!cols.size) bc.textContent="Aún no hay reportes.";
-  [...cols].sort((a,b)=>b[1].n-a[1].n).forEach(([name,o])=>{
+  if(rec24.length){ sb.replaceWith(Object.assign(bar(c24,rec24.length),{id:"sBar"}));
+    $("sPct").textContent="Últimas 24 h: "+["hay","baja","sin"].map(k=>ST[k]+" "+Math.round(c24[k]*100/rec24.length)+"%").join(" · "); }
+  else $("sPct").textContent="Sin reportes en las últimas 24 h";
+  drawCharts(list,c24,rec24.length);
+  const bc=$("byCol"); bc.innerHTML="";
+  const arr=[...groups].map(([name,g])=>({name,g,rel:reliability(g)})).sort((a,b)=>b.rel.n-a.rel.n||b.g.length-a.g.length);
+  if(!arr.length) bc.textContent="Aún no hay reportes.";
+  arr.forEach(({name,g,rel})=>{
     const d=document.createElement("div"); d.className="item";
     const r=document.createElement("div"); r.className="row";
     const t=document.createElement("div"); const s=document.createElement("strong"); s.textContent=name;
-    const m=document.createElement("div"); m.className="mut"; m.textContent=o.tipo+" · "+o.n+(o.n===1?" reporte":" reportes");
-    t.append(s,m); r.append(t,pill(o.last)); d.append(r,bar(o.c,o.n)); bc.appendChild(d);
+    const m=document.createElement("div"); m.className="mut"; m.textContent=g[0].tipoAsentamiento+" · "+g.length+(g.length===1?" reporte":" reportes")+" en total";
+    t.append(s,m);
+    const p=rel.n?pill(rel.dom):Object.assign(document.createElement("span"),{className:"pill none",textContent:"Sin datos recientes"});
+    r.append(t,p); d.appendChild(r);
+    const info=document.createElement("div"); info.className="mut";
+    if(rel.n){ d.appendChild(bar(rel.c,rel.n));
+      info.textContent=rel.c[rel.dom]+" de "+rel.n+(rel.n===1?" participante":" participantes")+" ("+Math.round(rel.share*100)+"%) reportan: "+ST[rel.dom]+". Señal ciudadana: "+rel.label+". "+(rel.trend?rel.trend+" ":"")+"Última observación "+ago(g[0].obs)+".";
+    } else info.textContent=rel.label+". Última observación "+ago(g[0].obs)+".";
+    d.appendChild(info); bc.appendChild(d);
   });
   const rc=$("recent"); rc.innerHTML="";
   if(!list.length) rc.textContent="Aún no hay reportes.";
   list.slice(0,30).forEach(x=>{
-    const d=document.createElement("div"); d.className="item";
+    const old=now-x.obs>WIN;
+    const d=document.createElement("div"); d.className="item"+(old?" old":"");
     const r=document.createElement("div"); r.className="row";
     const t=document.createElement("div"); const s=document.createElement("strong"); s.textContent=x.colonia;
-    const m=document.createElement("div"); m.className="mut"; m.textContent=x.tipoAsentamiento+" · "+x.fecha+" "+(x.hora||"")+(user&&x.uid===user.uid?" · tuyo":"");
+    const m=document.createElement("div"); m.className="mut"; m.textContent=x.tipoAsentamiento+" · observado "+fmt(x.obs)+" · enviado "+ago(x.rep)+(old?" · antiguo (más de 24 h)":"")+(user&&x.uid===user.uid?" · tuyo":"");
     t.append(s,m); r.append(t,pill(x.estado)); d.appendChild(r); rc.appendChild(d);
   });
 }
@@ -347,12 +433,12 @@ $("filter").oninput=render;
 /* ---------- Gráficas ---------- */
 const NS="http://www.w3.org/2000/svg";
 const svgEl=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
-function drawCharts(list,c){
-  const total=list.length, g=$("donut"); g.innerHTML="";
+function drawCharts(list,c,total){
+  const g=$("donut"); g.innerHTML="";
   const C=2*Math.PI*44;
   g.appendChild(svgEl("circle",{cx:60,cy:60,r:44,fill:"none","stroke-width":16,class:"track"}));
   let off=0;
-  ["hay","intermitente","sin"].forEach(k=>{
+  ["hay","baja","sin"].forEach(k=>{
     if(!total||!c[k]) return;
     const len=C*c[k]/total;
     g.appendChild(svgEl("circle",{cx:60,cy:60,r:44,fill:"none","stroke-width":16,class:"s-"+k,"stroke-dasharray":len+" "+(C-len),"stroke-dashoffset":-off,transform:"rotate(-90 60 60)"}));
@@ -361,9 +447,9 @@ function drawCharts(list,c){
   const t=svgEl("text",{x:60,y:64,class:"dtxt"}); t.textContent=total; g.appendChild(t);
   const t2=svgEl("text",{x:60,y:78,class:"dsub"}); t2.textContent="reportes"; g.appendChild(t2);
   const lg=$("legend"); lg.innerHTML="";
-  ["hay","intermitente","sin"].forEach(k=>{ const p=document.createElement("span"); p.className="pill "+k; p.textContent=ST[k]+": "+c[k]; lg.appendChild(p); });
+  ["hay","baja","sin"].forEach(k=>{ const p=document.createElement("span"); p.className="pill "+k; p.textContent=ST[k]+": "+c[k]; lg.appendChild(p); });
   const days=[]; for(let i=6;i>=0;i--){const d=new Date(); d.setDate(d.getDate()-i); days.push(d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()));}
-  const by={}; days.forEach(k=>by[k]={hay:0,intermitente:0,sin:0,n:0});
+  const by={}; days.forEach(k=>by[k]={hay:0,baja:0,sin:0,n:0});
   list.forEach(r=>{const o=by[r.fecha]; if(o){o[r.estado]++; o.n++;}});
   const max=Math.max(1,...days.map(k=>by[k].n)), box=$("days"); box.innerHTML="";
   days.forEach(k=>{
@@ -371,7 +457,7 @@ function drawCharts(list,c){
     const num=document.createElement("b"); num.textContent=o.n||"";
     const plot=document.createElement("div"); plot.className="plot";
     if(o.n){ const st=document.createElement("div"); st.className="stack"; st.style.height=(o.n*100/max)+"%";
-      ["sin","intermitente","hay"].forEach(e=>{ if(o[e]){const i=document.createElement("i"); i.className=e; i.style.flex=o[e]; st.appendChild(i);} });
+      ["sin","baja","hay"].forEach(e=>{ if(o[e]){const i=document.createElement("i"); i.className=e; i.style.flex=o[e]; st.appendChild(i);} });
       plot.appendChild(st); }
     const lb=document.createElement("span"); lb.className="mut"; lb.textContent=k.slice(8)+"/"+k.slice(5,7);
     col.append(num,plot,lb); box.appendChild(col);
@@ -381,11 +467,11 @@ function drawCharts(list,c){
 /* ---------- Tema claro/oscuro ---------- */
 function applyTheme(t){
   document.documentElement.dataset.theme=t;
-  $("theme").textContent=t==="dark"?"☀️ Modo claro":"🌙 Modo oscuro";
+  $("themeL").classList.toggle("sel",t==="light"); $("themeD").classList.toggle("sel",t==="dark");
   document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0a1a2e":"#0b5fa5";
   try{localStorage.setItem("aquamap_theme",t);}catch(e){}
 }
-$("theme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("themeL").onclick=()=>applyTheme("light"); $("themeD").onclick=()=>applyTheme("dark");
 applyTheme((()=>{try{return localStorage.getItem("aquamap_theme");}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 
 /* ---------- Arranque ---------- */
@@ -405,12 +491,16 @@ function init(){
     $("auth").classList.toggle("hide",!!u); $("app").classList.toggle("hide",!u);
     if(u){
       resetForm();
-      tab(false); listen();
-    } else { reports=[]; render(); renderMine(); $("pass").value=""; }
+      $("setCol").value=localStorage.getItem("aquamap_col")||""; tab("dash"); listen();
+    } else { reports=[]; loadedAt=0; render(); renderMine(); $("pass").value=""; }
   });
 }
 $("auth").classList.remove("hide");
-loadCatalog(); init();
+(()=>{ let v=null; try{v=localStorage.getItem("aquamap_saver");}catch(e){}
+  const c=navigator.connection||{};
+  applySaver(v===null?!!(c.saveData||/2g/.test(c.effectiveType||"")):v==="1",false); })();
+init();
+setInterval(()=>{ if(user){ render(); renderMine(); updateInfo(); } },60000);
 </script>
 </body>
 </html>
