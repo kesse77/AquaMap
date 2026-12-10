@@ -75,7 +75,7 @@ button{transition:background .2s,color .2s,transform .1s}button:active{transform
 <!-- AUTENTICACIÓN -->
 <section id="auth" class="hide">
   <div class="card">
-    <h1>AquaMap</h1>
+    <h1>💧 AquaMap</h1>
     <p class="mut">Reporta y consulta el agua en las colonias de Acapulco.</p>
     <form id="authForm" novalidate>
       <label for="email">Correo</label>
@@ -100,7 +100,7 @@ button{transition:background .2s,color .2s,transform .1s}button:active{transform
 
 <!-- APP -->
 <section id="app" class="hide">
-  <div class="top"><h1>AquaMap</h1><button class="ghost" id="logout">Salir</button></div>
+  <div class="top"><h1>💧 AquaMap</h1><button class="ghost" id="logout">Salir</button></div>
   <div class="nav"><button id="tabDash" class="on">Panel</button><button id="tabRep">Reportar</button><button id="tabSet">Ajustes</button></div>
 
   <div id="viewDash">
@@ -149,7 +149,7 @@ button{transition:background .2s,color .2s,transform .1s}button:active{transform
 
   <div id="viewSet" class="hide">
     <div class="card"><h2>Apariencia</h2>
-      <div class="two"><button id="themeL" class="ghost" type="button" style="margin:0">Claro</button><button id="themeD" class="ghost" type="button" style="margin:0">Oscuro</button></div></div>
+      <div class="two"><button id="themeL" class="ghost" type="button" style="margin:0">☀️ Claro</button><button id="themeD" class="ghost" type="button" style="margin:0">🌙 Oscuro</button></div></div>
     <div class="card"><h2>Ahorro de datos</h2>
       <div class="two"><button id="saverN" class="ghost" type="button" style="margin:0">Normal</button><button id="saverY" class="ghost" type="button" style="margin:0">Ahorro</button></div>
       <p class="mut">Normal: últimos 14 días, actualizados en tiempo real. Ahorro: solo los últimos 2 días (máx. 100 reportes), sin conexión en vivo; tú decides cuándo tocar Actualizar. También oculta la gráfica de 7 días y el desenfoque, y guarda el catálogo de colonias 30 días. Las animaciones se mantienen.</p></div>
@@ -167,15 +167,12 @@ button{transition:background .2s,color .2s,transform .1s}button:active{transform
 </div>
 
 <script type="module">
-/* ====== CONFIGURACIÓN FIREBASE ====== */
+/* ====== CONFIGURACIÓN FIREBASE: reemplaza con los valores de tu proyecto ====== */
 const firebaseConfig = {
-  apiKey: "AIzaSyCj5yYL0USbyh__M2QC83wI6XCuSagv9Dg",
-  authDomain: "aquamap-584db.firebaseapp.com",
-  projectId: "aquamap-584db",
-  storageBucket: "aquamap-584db.firebasestorage.app",
-  messagingSenderId: "369457862273",
-  appId: "1:369457862273:web:425f19a0d07900ce1a5f80",
-  measurementId: "G-W94Z37HF15"
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  projectId: "TU_PROYECTO",
+  appId: "TU_APP_ID"
 };
 /* ============================================================================== */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
