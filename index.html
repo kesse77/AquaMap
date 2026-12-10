@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b5fa5">
-<title>AcaDrop</title>
+<title>AquaMap</title>
 <style>
 :root{--b1:#d6f1ff;--b2:#9fd2f5;--b3:#6bb3ea;--card:rgba(255,255,255,.82);--inbg:#fff;--inbd:#9bbbd6;--navbg:rgba(255,255,255,.9);--track:#dbe8f3;--btn:#0b6bcb;--line2:rgba(10,60,110,.12);--ink:#0a2540;--mut:#4a6a85;--ok:#0f9d6b;--mid:#e09a00;--bad:#d6393a;--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.7);--blue:#0b6bcb}
 :root[data-theme=dark]{color-scheme:dark;--ink:#e6f1fb;--mut:#9db7cf;--glass:rgba(16,38,66,.55);--card:rgba(16,38,66,.85);--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.1);--b1:#06121f;--b2:#0a2744;--b3:#0e3b66;--inbg:#0d2036;--inbd:#34536f;--navbg:rgba(8,24,42,.92);--track:#223a52;--blue:#7cc0ff;--btn:#1b6fd1}
@@ -75,7 +75,7 @@ button{transition:background .2s,color .2s,transform .1s}button:active{transform
 <!-- AUTENTICACIÓN -->
 <section id="auth" class="hide">
   <div class="card">
-    <h1> AcaDrop </h1>
+    <h1> AquaMap </h1>
     <p class="mut">Reporta y consulta el agua en las colonias de Acapulco.</p>
     <form id="authForm" novalidate>
       <label for="email">Correo</label>
@@ -100,7 +100,7 @@ button{transition:background .2s,color .2s,transform .1s}button:active{transform
 
 <!-- APP -->
 <section id="app" class="hide">
-  <div class="top"><h1> AcaDrop</h1><button class="ghost" id="logout">Salir</button></div>
+  <div class="top"><h1> AquaMap</h1><button class="ghost" id="logout">Salir</button></div>
   <div class="nav"><button id="tabDash" class="on">Panel</button><button id="tabRep">Reportar</button><button id="tabSet">Ajustes</button></div>
 
   <div id="viewDash">
@@ -196,7 +196,7 @@ const ERR = {"auth/invalid-email":"Correo no válido.","auth/missing-password":"
 const errText = e => ERR[e.code] || ("Ocurrió un error: " + (e.code||e.message));
 
 /* ---------- Catálogo INEGI ---------- */
-const CAT_URL="https://gaia.inegi.org.mx/wscatgeo/v2/asentamientos/12/001", CAT_KEY="AcaDrop_cat_v1", CAT_TTL=7*864e5;
+const CAT_URL="https://gaia.inegi.org.mx/wscatgeo/v2/asentamientos/12/001", CAT_KEY="AquaMap_cat_v1", CAT_TTL=7*864e5;
 function ensureCatalog(){ if(!catP) catP=loadCatalog(); return catP; }
 document.addEventListener("focusin",e=>{ if(e.target.getAttribute&&e.target.getAttribute("list")==="colList") ensureCatalog(); });
 async function loadCatalog(){
@@ -246,7 +246,7 @@ $("authForm").onsubmit=async e=>{
   btn.disabled=true; show(msg,"Procesando…","warn");
   try{
     if(registering){
-      const col=$("regCol").value.trim(); if(col) localStorage.setItem("AcaDrop_col",col);
+      const col=$("regCol").value.trim(); if(col) localStorage.setItem("AquaMap_col",col);
       await createUserWithEmailAndPassword(auth,email,pass);
     } else await signInWithEmailAndPassword(auth,email,pass);
   }catch(err){ show(msg,errText(err),"err"); }
@@ -269,7 +269,7 @@ function tab(name){
   window.scrollTo(0,0);
 }
 $("tabDash").onclick=()=>tab("dash"); $("tabRep").onclick=()=>tab("rep"); $("tabSet").onclick=()=>tab("set");
-$("setSave").onclick=()=>{ const v=$("setCol").value.trim(); try{localStorage.setItem("AcaDrop_col",v);}catch(e){} if(!editing) $("repCol").value=v; show($("setMsg"),"Colonia habitual guardada.","okk"); };
+$("setSave").onclick=()=>{ const v=$("setCol").value.trim(); try{localStorage.setItem("AquaMap_col",v);}catch(e){} if(!editing) $("repCol").value=v; show($("setMsg"),"Colonia habitual guardada.","okk"); };
 
 /* ---------- Reportes (CRUD) ---------- */
 let editing=null;
@@ -282,7 +282,7 @@ function setNow(){ $("repDate").value=today(); $("repDate").max=today(); $("repT
 function resetForm(){
   editing=null; $("repDate").disabled=false; $("repTime").disabled=false;
   $("repBtn").textContent="Guardar reporte"; $("repCancel").classList.add("hide");
-  $("repState").value="hay"; $("repCol").value=localStorage.getItem("AcaDrop_col")||""; setNow();
+  $("repState").value="hay"; $("repCol").value=localStorage.getItem("AquaMap_col")||""; setNow();
 }
 $("nowBtn").onclick=()=>{ if(!editing) setNow(); };
 $("repCancel").onclick=()=>{ resetForm(); show($("repMsg")); };
@@ -365,7 +365,7 @@ function applySaver(on,persist){
   saver=on; document.documentElement.dataset.saver=on?"1":"0";
   $("saverN").classList.toggle("sel",!on); $("saverY").classList.toggle("sel",on);
   $("daysCard").classList.toggle("hide",on);
-  if(persist){ try{localStorage.setItem("AcaDrop_saver",on?"1":"0");}catch(e){} }
+  if(persist){ try{localStorage.setItem("AquaMap_saver",on?"1":"0");}catch(e){} }
   if(db&&user) listen(); else updateInfo();
 }
 $("saverN").onclick=()=>applySaver(false,true); $("saverY").onclick=()=>applySaver(true,true);
@@ -470,10 +470,10 @@ function applyTheme(t){
   document.documentElement.dataset.theme=t;
   $("themeL").classList.toggle("sel",t==="light"); $("themeD").classList.toggle("sel",t==="dark");
   document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0a1a2e":"#0b5fa5";
-  try{localStorage.setItem("AcaDrop_theme",t);}catch(e){}
+  try{localStorage.setItem("AquaMap_theme",t);}catch(e){}
 }
 $("themeL").onclick=()=>applyTheme("light"); $("themeD").onclick=()=>applyTheme("dark");
-applyTheme((()=>{try{return localStorage.getItem("AcaDrop_theme");}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+applyTheme((()=>{try{return localStorage.getItem("AquaMap_theme");}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 
 /* ---------- Arranque ---------- */
 function init(){
@@ -492,12 +492,12 @@ function init(){
     $("auth").classList.toggle("hide",!!u); $("app").classList.toggle("hide",!u);
     if(u){
       resetForm();
-      $("setCol").value=localStorage.getItem("AcaDrop_col")||""; tab("dash"); listen();
+      $("setCol").value=localStorage.getItem("AquaMap_col")||""; tab("dash"); listen();
     } else { reports=[]; loadedAt=0; render(); renderMine(); $("pass").value=""; }
   });
 }
 $("auth").classList.remove("hide");
-(()=>{ let v=null; try{v=localStorage.getItem("AcaDrop_saver");}catch(e){}
+(()=>{ let v=null; try{v=localStorage.getItem("AquaMap_saver");}catch(e){}
   const c=navigator.connection||{};
   applySaver(v===null?!!(c.saveData||/2g/.test(c.effectiveType||"")):v==="1",false); })();
 init();
