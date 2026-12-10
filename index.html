@@ -169,11 +169,15 @@ button{transition:background .2s,color .2s,transform .1s}button:active{transform
 <script type="module">
 /* ====== CONFIGURACIÓN FIREBASE: reemplaza con los valores de tu proyecto ====== */
 const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  appId: "TU_APP_ID"
+  apiKey: "AIzaSyCj5yYL0USbyh__M2QC83wI6XCuSagv9Dg",
+  authDomain: "aquamap-584db.firebaseapp.com",
+  projectId: "aquamap-584db",
+  storageBucket: "aquamap-584db.firebasestorage.app",
+  messagingSenderId: "369457862273",
+  appId: "1:369457862273:web:425f19a0d07900ce1a5f80",
+  measurementId: "G-W94Z37HF15"
 };
+
 /* ============================================================================== */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}
