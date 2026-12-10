@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -6,20 +6,21 @@
 <meta name="theme-color" content="#0b5fa5">
 <title>AquaMap</title>
 <style>
-:root{--ink:#0a2540;--mut:#4a6a85;--ok:#0f9d6b;--mid:#e09a00;--bad:#d6393a;--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.7);--blue:#0b6bcb}
+:root{--b1:#d6f1ff;--b2:#9fd2f5;--b3:#6bb3ea;--card:rgba(255,255,255,.82);--inbg:#fff;--inbd:#9bbbd6;--navbg:rgba(255,255,255,.9);--track:#dbe8f3;--btn:#0b6bcb;--line2:rgba(10,60,110,.12);--ink:#0a2540;--mut:#4a6a85;--ok:#0f9d6b;--mid:#e09a00;--bad:#d6393a;--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.7);--blue:#0b6bcb}
+:root[data-theme=dark]{color-scheme:dark;--ink:#e6f1fb;--mut:#9db7cf;--glass:rgba(16,38,66,.55);--card:rgba(16,38,66,.85);--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.1);--b1:#06121f;--b2:#0a2744;--b3:#0e3b66;--inbg:#0d2036;--inbd:#34536f;--navbg:rgba(8,24,42,.92);--track:#223a52;--blue:#7cc0ff;--btn:#1b6fd1}
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:hidden}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-size:16px;line-height:1.45;min-height:100vh;
-background:linear-gradient(160deg,#d6f1ff,#9fd2f5 55%,#6bb3ea) fixed;
+background:linear-gradient(160deg,var(--b1),var(--b2) 55%,var(--b3)) fixed;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(76px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 .wrap{max-width:900px;margin:0 auto;padding:14px}
-.card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,60,110,.1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,60,110,.1)}
 @supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.nav{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
 h1{font-size:1.6rem;margin:0}h2{font-size:1.1rem;margin:0 0 10px}
 .mut{color:var(--mut);font-size:.88rem}
 label{display:block;font-weight:600;margin:12px 0 4px}
-input,select,button{font:inherit;font-size:16px;width:100%;min-height:48px;border-radius:12px;border:1px solid #9bbbd6;padding:10px 12px;background:#fff;color:var(--ink)}
-button{background:var(--blue);color:#fff;border:0;font-weight:600;margin-top:14px;cursor:pointer}
+input,select,button{font:inherit;font-size:16px;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--inbd);padding:10px 12px;background:var(--inbg);color:var(--ink)}
+button{background:var(--btn);color:#fff;border:0;font-weight:600;margin-top:14px;cursor:pointer}
 button.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
 button.link{background:none;color:var(--blue);min-height:44px;margin:0;width:auto;padding:0 8px;text-decoration:underline}
 button:disabled{opacity:.6}
@@ -28,16 +29,28 @@ button:disabled{opacity:.6}
 .top button{width:auto;margin:0;padding:0 16px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{padding:12px;text-align:center}.stat b{display:block;font-size:1.6rem}
-.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#dbe8f3;margin:8px 0}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--track);margin:8px 0}
 .bar i{display:block;height:100%}
 .hay{background:var(--ok)}.intermitente{background:var(--mid)}.sin{background:var(--bad)}
 .pill{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-size:.8rem;font-weight:600}
-.item{padding:10px 0;border-top:1px solid rgba(10,60,110,.12)}.item:first-child{border-top:0}
+.item{padding:10px 0;border-top:1px solid var(--line2)}.item:first-child{border-top:0}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .msg{padding:10px 12px;border-radius:12px;margin-top:12px;font-size:.92rem}
 .msg.err{background:#ffe3e3;color:#8a1c1c}.msg.okk{background:#d9f5e8;color:#0b5c3d}.msg.warn{background:#fff3d1;color:#7a5200}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);border-top:1px solid var(--line)}
-.nav button{margin:0;background:transparent;color:var(--blue)}.nav button.on{background:var(--blue);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--navbg);border-top:1px solid var(--line)}
+.nav button{margin:0;background:transparent;color:var(--blue)}.nav button.on{background:var(--btn);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts{display:flex;gap:8px}.acts button{margin-top:8px;min-height:44px}
+.donutbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+#donut{width:150px;height:150px;flex:none}
+.track{stroke:var(--track)}.s-hay{stroke:var(--ok)}.s-intermitente{stroke:var(--mid)}.s-sin{stroke:var(--bad)}
+.dtxt{fill:var(--ink);font-size:24px;font-weight:700;text-anchor:middle}.dsub{fill:var(--mut);font-size:9px;text-anchor:middle}
+#legend{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.days{display:flex;gap:6px}.dcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;min-width:0}
+.plot{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.stack{width:70%;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden;transform-origin:bottom}
+.stack i{display:block}
+@media(prefers-reduced-motion:no-preference){.stack{animation:grow .5s ease-out}}
+@keyframes grow{from{transform:scaleY(0)}}
 .hide{display:none!important}
 .cols{display:grid;gap:12px}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr 1fr}.nav{position:static;background:none;border:0;padding:0 0 12px;-webkit-backdrop-filter:none;backdrop-filter:none}body{padding-bottom:20px}}
@@ -45,6 +58,7 @@ button:disabled{opacity:.6}
 </head>
 <body>
 <div class="wrap">
+<div style="display:flex;justify-content:flex-end"><button id="theme" class="ghost" type="button" style="width:auto;margin:0 0 8px;padding:0 14px">🌙 Modo oscuro</button></div>
 
 <!-- AUTENTICACIÓN -->
 <section id="auth" class="hide">
@@ -83,6 +97,12 @@ button:disabled{opacity:.6}
       <div class="card stat"><b id="sCols">0</b><span class="mut">Colonias</span></div>
       <div class="card stat" style="grid-column:span 2"><div class="bar" id="sBar"></div><span class="mut" id="sPct">Sin datos</span></div>
     </div>
+    <div class="cols">
+      <div class="card"><h2>Estado general</h2><div class="donutbox">
+        <svg id="donut" viewBox="0 0 120 120" role="img" aria-label="Distribución de reportes por estado"></svg>
+        <div id="legend"></div></div></div>
+      <div class="card"><h2>Reportes de los últimos 7 días</h2><div class="days" id="days"></div></div>
+    </div>
     <div class="card"><label for="filter" style="margin-top:0">Filtrar por colonia</label>
       <input id="filter" list="colList" placeholder="Buscar colonia" autocomplete="off"></div>
     <div class="cols">
@@ -98,14 +118,19 @@ button:disabled{opacity:.6}
         <input id="repCol" list="colList" placeholder="Escribe para buscar" autocomplete="off" required>
         <label for="repState">Estado del suministro</label>
         <select id="repState"><option value="hay">Hay agua</option><option value="intermitente">Servicio intermitente</option><option value="sin">No hay agua</option></select>
-        <label for="repDate">Fecha de observación</label>
-        <input id="repDate" type="date" required>
+        <div class="two">
+          <div><label for="repDate">Fecha</label><input id="repDate" type="date" required></div>
+          <div><label for="repTime">Hora</label><input id="repTime" type="time" required></div>
+        </div>
+        <button id="nowBtn" type="button" class="ghost">Usar fecha y hora actuales</button>
         <button id="repBtn" type="submit">Guardar reporte</button>
-        <button id="repDel" type="button" class="ghost hide">Eliminar mi reporte de este día</button>
+        <button id="repCancel" type="button" class="ghost hide">Cancelar edición</button>
       </form>
       <div id="repMsg" role="status"></div>
-      <p class="mut">Un reporte por persona por día; si guardas de nuevo la misma fecha, se actualiza.</p>
+      <p class="mut">La fecha y hora se llenan solas con las de tu dispositivo; puedes ajustarlas si observaste el agua antes. Puedes hacer varios reportes al día.</p>
     </div>
+    <div class="card"><h2>Mis reportes</h2><div id="mine"></div></div>
+  </div>
   </div>
 </section>
 
@@ -116,13 +141,10 @@ button:disabled{opacity:.6}
 <script type="module">
 /* ====== CONFIGURACIÓN FIREBASE: reemplaza con los valores de tu proyecto ====== */
 const firebaseConfig = {
-  apiKey: "AIzaSyCj5yYL0USbyh__M2QC83wI6XCuSagv9Dg",
-  authDomain: "aquamap-584db.firebaseapp.com",
-  projectId: "aquamap-584db",
-  storageBucket: "aquamap-584db.firebasestorage.app",
-  messagingSenderId: "369457862273",
-  appId: "1:369457862273:web:425f19a0d07900ce1a5f80",
-  measurementId: "G-W94Z37HF15"
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  projectId: "TU_PROYECTO",
+  appId: "TU_APP_ID"
 };
 /* ============================================================================== */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -212,38 +234,72 @@ function tab(rep){
 $("tabDash").onclick=()=>tab(false); $("tabRep").onclick=()=>tab(true);
 
 /* ---------- Reportes (CRUD) ---------- */
-const repId=(uid,f)=>uid+"_"+f;
-function refreshDelBtn(){
-  const f=$("repDate").value;
-  $("repDel").classList.toggle("hide",!(user&&reports.some(r=>r.id===repId(user.uid,f))));
+let editing=null;
+const pad=n=>String(n).padStart(2,"0");
+const nowTime=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes());};
+const repId=(uid,f,h)=>uid+"_"+f+"_"+h.replace(":","");
+function setNow(){ $("repDate").value=today(); $("repDate").max=today(); $("repTime").value=nowTime(); }
+function resetForm(){
+  editing=null; $("repDate").disabled=false; $("repTime").disabled=false;
+  $("repBtn").textContent="Guardar reporte"; $("repCancel").classList.add("hide");
+  $("repState").value="hay"; $("repCol").value=localStorage.getItem("aquamap_col")||""; setNow();
 }
-$("repDate").onchange=refreshDelBtn;
+$("nowBtn").onclick=()=>{ if(!editing) setNow(); };
+$("repCancel").onclick=()=>{ resetForm(); show($("repMsg")); };
 $("repForm").onsubmit=async e=>{
   e.preventDefault();
-  const msg=$("repMsg"), name=$("repCol").value.trim(), fecha=$("repDate").value, estado=$("repState").value;
+  const msg=$("repMsg"), name=$("repCol").value.trim(), fecha=$("repDate").value, hora=$("repTime").value, estado=$("repState").value;
   if(name.length<2||name.length>120) return show(msg,"Escribe o elige una colonia.","err");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)||fecha>today()) return show(msg,"La fecha no puede ser futura.","err");
+  if(!/^\d{2}:\d{2}$/.test(hora)) return show(msg,"Indica la hora.","err");
+  if(fecha===today()&&hora>nowTime()) return show(msg,"La hora no puede ser futura.","err");
   if(!ST[estado]) return show(msg,"Elige el estado del suministro.","err");
   const a=findAsen(name);
-  const data={uid:user.uid,colonia:a?a.n:name,tipoAsentamiento:a?a.t:"No verificado",estado,fecha,actualizado:serverTimestamp()};
+  const data={uid:user.uid,colonia:a?a.n:name,tipoAsentamiento:a?a.t:"No verificado",estado,fecha,hora,actualizado:serverTimestamp()};
   const btn=$("repBtn"); btn.disabled=true; show(msg,"Guardando…","warn");
   try{
-    await setDoc(doc(db,"reports",repId(user.uid,fecha)),data);
-    show(msg,a?"Reporte guardado.":"Reporte guardado como no verificado (colonia fuera del catálogo).","okk");
+    await setDoc(doc(db,"reports",editing||repId(user.uid,fecha,hora)),data);
+    show(msg,editing?"Reporte actualizado.":(a?"Reporte guardado.":"Reporte guardado como no verificado (colonia fuera del catálogo)."),"okk");
+    if(editing) resetForm();
   }catch(err){ show(msg,errText(err),"err"); }
   btn.disabled=false;
 };
-$("repDel").onclick=async()=>{
-  if(!confirm("¿Eliminar tu reporte de esta fecha?")) return;
-  try{ await deleteDoc(doc(db,"reports",repId(user.uid,$("repDate").value))); show($("repMsg"),"Reporte eliminado.","okk"); }
+function editReport(x){
+  editing=x.id; $("repCol").value=x.colonia; $("repState").value=x.estado;
+  $("repDate").value=x.fecha; $("repTime").value=x.hora||"";
+  $("repDate").disabled=true; $("repTime").disabled=true;
+  $("repBtn").textContent="Guardar cambios"; $("repCancel").classList.remove("hide");
+  show($("repMsg"),"Editando tu reporte del "+x.fecha+" "+(x.hora||"")+". Cambia la colonia o el estado.","warn");
+  tab(true);
+}
+async function deleteReport(x){
+  if(!confirm("¿Eliminar este reporte de "+x.colonia+"?")) return;
+  try{ await deleteDoc(doc(db,"reports",x.id)); if(editing===x.id) resetForm(); show($("repMsg"),"Reporte eliminado.","okk"); }
   catch(err){ show($("repMsg"),errText(err),"err"); }
-};
+}
+function renderMine(){
+  const box=$("mine"); box.innerHTML="";
+  const mine=reports.filter(r=>user&&r.uid===user.uid);
+  if(!mine.length){ box.textContent="Aún no tienes reportes."; return; }
+  mine.slice(0,30).forEach(x=>{
+    const d=document.createElement("div"); d.className="item";
+    const r=document.createElement("div"); r.className="row";
+    const t=document.createElement("div"); const s=document.createElement("strong"); s.textContent=x.colonia;
+    const m=document.createElement("div"); m.className="mut"; m.textContent=x.fecha+" "+(x.hora||"");
+    t.append(s,m); r.append(t,pill(x.estado));
+    const acts=document.createElement("div"); acts.className="acts";
+    const e=document.createElement("button"); e.type="button"; e.className="ghost"; e.textContent="Editar"; e.onclick=()=>editReport(x);
+    const del=document.createElement("button"); del.type="button"; del.className="ghost"; del.textContent="Eliminar"; del.onclick=()=>deleteReport(x);
+    acts.append(e,del); d.append(r,acts); box.appendChild(d);
+  });
+}
 
 function listen(){
   const q=query(collection(db,"reports"),orderBy("actualizado","desc"),limit(500));
   unsub=onSnapshot(q,snap=>{
     reports=snap.docs.map(d=>({id:d.id,...d.data()}));
-    render(); refreshDelBtn();
+    reports.sort((a,b)=>((b.fecha||"")+(b.hora||"")).localeCompare((a.fecha||"")+(a.hora||"")));
+    render(); renderMine();
   },err=>{ $("recent").textContent="No se pudieron cargar los reportes: "+errText(err); });
 }
 
@@ -264,7 +320,7 @@ function render(){
   if(list.length){ sb.replaceWith(Object.assign(bar(c,list.length),{id:"sBar"}));
     $("sPct").textContent=["hay","intermitente","sin"].map(k=>ST[k]+" "+Math.round(c[k]*100/list.length)+"%").join(" · "); }
   else $("sPct").textContent="Sin datos";
-  const bc=$("byCol"); bc.innerHTML="";
+  drawCharts(list,c); const bc=$("byCol"); bc.innerHTML="";
   if(!cols.size) bc.textContent="Aún no hay reportes.";
   [...cols].sort((a,b)=>b[1].n-a[1].n).forEach(([name,o])=>{
     const d=document.createElement("div"); d.className="item";
@@ -279,11 +335,55 @@ function render(){
     const d=document.createElement("div"); d.className="item";
     const r=document.createElement("div"); r.className="row";
     const t=document.createElement("div"); const s=document.createElement("strong"); s.textContent=x.colonia;
-    const m=document.createElement("div"); m.className="mut"; m.textContent=x.tipoAsentamiento+" · observado "+x.fecha+(user&&x.uid===user.uid?" · tuyo":"");
+    const m=document.createElement("div"); m.className="mut"; m.textContent=x.tipoAsentamiento+" · "+x.fecha+" "+(x.hora||"")+(user&&x.uid===user.uid?" · tuyo":"");
     t.append(s,m); r.append(t,pill(x.estado)); d.appendChild(r); rc.appendChild(d);
   });
 }
 $("filter").oninput=render;
+
+/* ---------- Gráficas ---------- */
+const NS="http://www.w3.org/2000/svg";
+const svgEl=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+function drawCharts(list,c){
+  const total=list.length, g=$("donut"); g.innerHTML="";
+  const C=2*Math.PI*44;
+  g.appendChild(svgEl("circle",{cx:60,cy:60,r:44,fill:"none","stroke-width":16,class:"track"}));
+  let off=0;
+  ["hay","intermitente","sin"].forEach(k=>{
+    if(!total||!c[k]) return;
+    const len=C*c[k]/total;
+    g.appendChild(svgEl("circle",{cx:60,cy:60,r:44,fill:"none","stroke-width":16,class:"s-"+k,"stroke-dasharray":len+" "+(C-len),"stroke-dashoffset":-off,transform:"rotate(-90 60 60)"}));
+    off+=len;
+  });
+  const t=svgEl("text",{x:60,y:64,class:"dtxt"}); t.textContent=total; g.appendChild(t);
+  const t2=svgEl("text",{x:60,y:78,class:"dsub"}); t2.textContent="reportes"; g.appendChild(t2);
+  const lg=$("legend"); lg.innerHTML="";
+  ["hay","intermitente","sin"].forEach(k=>{ const p=document.createElement("span"); p.className="pill "+k; p.textContent=ST[k]+": "+c[k]; lg.appendChild(p); });
+  const days=[]; for(let i=6;i>=0;i--){const d=new Date(); d.setDate(d.getDate()-i); days.push(d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()));}
+  const by={}; days.forEach(k=>by[k]={hay:0,intermitente:0,sin:0,n:0});
+  list.forEach(r=>{const o=by[r.fecha]; if(o){o[r.estado]++; o.n++;}});
+  const max=Math.max(1,...days.map(k=>by[k].n)), box=$("days"); box.innerHTML="";
+  days.forEach(k=>{
+    const o=by[k], col=document.createElement("div"); col.className="dcol";
+    const num=document.createElement("b"); num.textContent=o.n||"";
+    const plot=document.createElement("div"); plot.className="plot";
+    if(o.n){ const st=document.createElement("div"); st.className="stack"; st.style.height=(o.n*100/max)+"%";
+      ["sin","intermitente","hay"].forEach(e=>{ if(o[e]){const i=document.createElement("i"); i.className=e; i.style.flex=o[e]; st.appendChild(i);} });
+      plot.appendChild(st); }
+    const lb=document.createElement("span"); lb.className="mut"; lb.textContent=k.slice(8)+"/"+k.slice(5,7);
+    col.append(num,plot,lb); box.appendChild(col);
+  });
+}
+
+/* ---------- Tema claro/oscuro ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  $("theme").textContent=t==="dark"?"☀️ Modo claro":"🌙 Modo oscuro";
+  document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#0a1a2e":"#0b5fa5";
+  try{localStorage.setItem("aquamap_theme",t);}catch(e){}
+}
+$("theme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+applyTheme((()=>{try{return localStorage.getItem("aquamap_theme");}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 
 /* ---------- Arranque ---------- */
 function init(){
@@ -301,10 +401,9 @@ function init(){
     if(unsub){unsub();unsub=null;}
     $("auth").classList.toggle("hide",!!u); $("app").classList.toggle("hide",!u);
     if(u){
-      $("repDate").value=today(); $("repDate").max=today();
-      if(!$("repCol").value) $("repCol").value=localStorage.getItem("aquamap_col")||"";
+      resetForm();
       tab(false); listen();
-    } else { reports=[]; render(); $("pass").value=""; }
+    } else { reports=[]; render(); renderMine(); $("pass").value=""; }
   });
 }
 $("auth").classList.remove("hide");
